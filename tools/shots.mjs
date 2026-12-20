@@ -1,4 +1,4 @@
-// Renders dist/style.json at fixed places. Usage: node tools/shots.mjs OUT_DIR [name...]
+// Renders a built style at fixed places. Usage: [STYLE=dark.json] node tools/shots.mjs OUT_DIR [name...]
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'
 import { chromium } from 'playwright'
 const [out, ...only] = process.argv.slice(2), root = path.resolve('.')
@@ -17,11 +17,11 @@ for (const [n, [lng, lat, zoom]] of Object.entries(V)) {
   const p = await b.newPage({ viewport: { width: 1400, height: 900 }, deviceScaleFactor: Number(process.env.DPR || 1) })
   p.on('console', (m) => ['error', 'warning'].includes(m.type()) && console.log(n, m.text().slice(0, 250))); p.on('pageerror', (e) => console.log(n, e.message))
   await p.goto('http://127.0.0.1:8099/')
-  await p.evaluate(async ([c, z]) => {
+  await p.evaluate(async ([c, z, s]) => {
     const g = window.maplibregl ?? await import('/lib/maplibre-gl.mjs').catch(() => null)
-    const m = new g.Map({ container: 'm', style: '/style.json', center: c, zoom: z, fadeDuration: 0, attributionControl: { compact: false } })
+    const m = new g.Map({ container: 'm', style: s, center: c, zoom: z, fadeDuration: 0, attributionControl: { compact: false } })
     m.on('error', (e) => console.error(e.error?.message)); await new Promise((r) => { m.once('idle', r); setTimeout(r, 60000) })
-  }, [[lng, lat], zoom])
+  }, [[lng, lat], zoom, '/' + (process.env.STYLE || 'style.json')])
   await p.screenshot({ path: `${out}/${n}.png` }); await p.close()
 }
 await b.close(); srv.close()

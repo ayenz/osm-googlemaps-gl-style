@@ -17,8 +17,11 @@ for (const [out, stack] of [['Roboto Regular', ['Roboto Regular', 'Noto Sans Reg
   }
 }
 const b = await chromium.launch({ executablePath: process.env.CHROME_BIN || undefined })
-await writeSprites(b, 'dist'); await b.close()
-fs.writeFileSync('dist/style.json', JSON.stringify(buildStyle(base)))
+for (const [theme, file, sprite] of [['light', 'style.json', 'sprite'], ['dark', 'dark.json', 'sprite-dark']]) {
+  await writeSprites(b, 'dist', theme, sprite)
+  fs.writeFileSync(`dist/${file}`, JSON.stringify(buildStyle(base, theme, sprite)))
+}
+await b.close()
 // Demo page with a local copy of MapLibre.
 fs.mkdirSync('dist/lib', { recursive: true })
 for (const f of ['maplibre-gl.mjs', 'maplibre-gl-shared.mjs', 'maplibre-gl-worker.mjs', 'maplibre-gl.css']) fs.copyFileSync(`node_modules/maplibre-gl/dist/${f}`, `dist/lib/${f}`)
