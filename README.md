@@ -1,22 +1,24 @@
 # osm-googlemaps-gl-style
 
-A Google Maps-like style for [MapLibre GL](https://maplibre.org/), drawn from OpenStreetMap data served by [OpenFreeMap](https://openfreemap.org/). Free, no API key, no account.
+A Google Maps-like style for [MapLibre GL](https://maplibre.org/), drawn from OpenStreetMap data served by [OpenFreeMap](https://openfreemap.org/). Light and dark. Free, no API key, no account.
 
 **[Live demo](https://ayenz.github.io/osm-googlemaps-gl-style/)**
 
-![Central Jakarta](docs/jakarta-15.jpg)
-
-| Street level | Tokyo |
+| Light | Dark |
 |---|---|
-| ![Jakarta, street level](docs/jakarta-17.jpg) | ![Shibuya, Tokyo](docs/tokyo-16.jpg) |
-| **Paris** | **Country level** |
-| ![Paris](docs/paris-15.jpg) | ![Indonesia](docs/indonesia-5.jpg) |
+| ![Central Jakarta, light](docs/jakarta-15.jpg) | ![Central Jakarta, dark](docs/jakarta-15-dark.jpg) |
+| ![Shibuya, Tokyo, light](docs/tokyo-16.jpg) | ![Shibuya, Tokyo, dark](docs/tokyo-16-dark.jpg) |
+
+| Street level | Paris | Country level |
+|---|---|---|
+| ![Jakarta, street level](docs/jakarta-17.jpg) | ![Paris](docs/paris-15.jpg) | ![Indonesia](docs/indonesia-5.jpg) |
 
 ## Use it
 
-```
-https://ayenz.github.io/osm-googlemaps-gl-style/style.json
-```
+| Theme | Style URL |
+|---|---|
+| Light | `https://ayenz.github.io/osm-googlemaps-gl-style/style.json` |
+| Dark | `https://ayenz.github.io/osm-googlemaps-gl-style/dark.json` |
 
 ```js
 new maplibregl.Map({
@@ -26,6 +28,8 @@ new maplibregl.Map({
   zoom: 14,
 })
 ```
+
+To switch themes at runtime, call `map.setStyle(url, { diff: false })`.
 
 The style, icons and fonts come from GitHub Pages, the map tiles from OpenFreeMap. For heavy traffic, host your own copy (see below).
 
@@ -53,7 +57,7 @@ npm run fonts
 BASE_URL=https://example.com/map CHROME_BIN=/path/to/chrome npm run build
 ```
 
-Serve `dist/` as static files with CORS enabled. Colours and layers are in `src/style.mjs`, pin categories in `src/poi.mjs`. To render the previews, build without `BASE_URL` and run `node tools/shots.mjs OUT_DIR`.
+Serve `dist/` as static files with CORS enabled. Colours are in `src/palettes.mjs`, layers in `src/style.mjs`, pin categories in `src/poi.mjs`. To render the previews, build without `BASE_URL` and run `node tools/shots.mjs OUT_DIR` (`STYLE=dark.json` for the dark theme).
 
 ## Credits and licence
 
