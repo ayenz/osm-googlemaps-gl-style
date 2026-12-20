@@ -4,12 +4,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>osm-googlemaps-gl-style demo</title>
 <link rel="stylesheet" href="lib/maplibre-gl.css">
-<style>html,body,#map{margin:0;height:100%}</style>
+<style>
+  html, body, #map { margin: 0; height: 100% }
+  #theme { position: absolute; top: 10px; left: 10px; z-index: 1; padding: 8px 14px; border: 0; border-radius: 18px; background: #fff; color: #202124; font: 500 14px system-ui, sans-serif; box-shadow: 0 1px 4px #0005; cursor: pointer }
+  .dark #theme { background: #33435f; color: #e3e7ee }
+</style>
 <div id="map"></div>
+<button id="theme" type="button"></button>
 <script type="module">
   import * as maplibregl from './lib/maplibre-gl.mjs'
-  const map = new maplibregl.Map({ container: 'map', style: 'style.json', center: [106.823, -6.2], zoom: 14, hash: true })
+  const button = document.getElementById('theme')
+  let dark = matchMedia('(prefers-color-scheme: dark)').matches
+  const style = () => {
+    document.body.classList.toggle('dark', dark)
+    button.textContent = dark ? 'Light map' : 'Dark map'
+    return dark ? 'dark.json' : 'style.json'
+  }
+  const map = new maplibregl.Map({ container: 'map', style: style(), center: [106.823, -6.2], zoom: 14, hash: true })
   map.addControl(new maplibregl.NavigationControl())
   map.addControl(new maplibregl.GeolocateControl({}))
+  // The themes use different sprites, so load the new style from scratch.
+  button.onclick = () => { dark = !dark; map.setStyle(style(), { diff: false }) }
 </script>
 </html>
