@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>osm-googlemaps-gl-style demo</title>
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<style>html,body,#map{margin:0;height:100%}</style>
+<div id="map"></div>
+<script type="module">
+  import * as maplibregl from './lib/maplibre-gl.mjs'
+  const map = new maplibregl.Map({ container: 'map', style: 'style.json', center: [106.823, -6.2], zoom: 14, hash: true })
+  map.addControl(new maplibregl.NavigationControl())
+  map.addControl(new maplibregl.GeolocateControl({}))
+</script>
+</html>

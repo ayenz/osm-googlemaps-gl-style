@@ -1,0 +1,19 @@
+{
+  "name": "osm-googlemaps-gl-style",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Google Maps-like style for MapLibre GL, powered by OpenFreeMap and OpenStreetMap data. No API key.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "fonts": "sh tools/fetch-fonts.sh",
+    "build": "node src/build.mjs"
+  },
+  "devDependencies": {
+    "@mapbox/glyph-pbf-composite": "^0.0.3",
+    "@material-design-icons/svg": "^0.14.15",
+    "maplibre-gl": "^6.23.0",
+    "playwright": "^1.66.1",
+    "pngjs": "^7.0.0"
+  }
+}
